@@ -1,9 +1,15 @@
+# ============================================================
 # Environment and secrets
+# ============================================================
 .env
 .env.local
 .env.*.local
+*.pem
+*.key
 
-# Python
+# ============================================================
+# Python (RAG service in app/)
+# ============================================================
 __pycache__/
 *.py[cod]
 *$py.class
@@ -11,12 +17,9 @@ __pycache__/
 .Python
 build/
 develop-eggs/
-dist/
 downloads/
 eggs/
 .eggs/
-lib/
-lib64/
 parts/
 sdist/
 var/
@@ -31,27 +34,108 @@ venv/
 ENV/
 env/
 
-# IDE and OS
-.idea/
-.vscode/
-*.swp
-*.swo
-*~
-.DS_Store
-
-# Jupyter
-.ipynb_checkpoints/
-
-# Project-specific
-data/temp/
-*.save
-
-# Testing and coverage
+# Python testing & type-checking caches
 .coverage
 htmlcov/
 .pytest_cache/
 .mypy_cache/
+.ruff_cache/
 
-*.sh
-DEPLOYMENT.md
+# Jupyter
+.ipynb_checkpoints/
+
+# ============================================================
+# Java / Spring Boot gateway (gateway/)
+# ============================================================
+gateway/target/
+gateway/.mvn/wrapper/maven-wrapper.jar
+gateway/dependency-reduced-pom.xml
+gateway/HELP.md
+
+# Compiled class files / archives
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+
+# Maven
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+buildNumber.properties
+
+# Spring Boot devtools / logs
+*.log
+spring-boot-*.log
+
+# ============================================================
+# React / Vite frontend (frontend/)
+# ============================================================
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/coverage/
+frontend/.eslintcache
+
+# Node (any subdirectory)
+node_modules/
+dist/
+.vite/
+.cache/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store/
+
+# Vite local env overrides
+frontend/.env
+frontend/.env.local
+frontend/.env.*.local
+
+# ============================================================
+# IDE / editor
+# ============================================================
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+*.swp
+*.swo
+*~
+
+# ============================================================
+# OS
+# ============================================================
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ============================================================
+# Project-specific
+# ============================================================
+# Uploaded / temp files written by the ingestion pipeline
+data/temp/
+data/uploads/
+*.save
+
+# Cloud / deployment artifacts
 .gcloudignore
+.terraform/
+*.tfstate
+*.tfstate.backup
+
+# Misc
+*.bak
+*.tmp

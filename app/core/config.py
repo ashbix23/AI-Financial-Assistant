@@ -9,39 +9,39 @@ class Settings(BaseSettings):
     All values are loaded from the .env file. Required keys must be set
     in the environment. Optional fields have defaults.
     """
-    # --- Project Metadata ---
-    PROJECT_NAME: str = "Financial RAG System (Pinecone)"
+    PROJECT_NAME: str = "Financial RAG System"
     API_V1_STR: str = "/api/v1"
-    
-    # --- API Keys ---
+
+    # API Keys
     ANTHROPIC_API_KEY: str
     COHERE_API_KEY: str
     PINECONE_API_KEY: str
-    
-    # --- Pinecone Config ---
+    VOYAGE_API_KEY: str
+
+    # Pinecone
     PINECONE_INDEX_NAME: str = "financial-rag-index"
-    PINECONE_DIMENSION: int = 384  # Match BGE-Small (bge-small-en-v1.5) output
+    PINECONE_DIMENSION: int = 512  # voyage-3-lite default
     PINECONE_METRIC: str = "cosine"
-    
-    # --- Model Selection ---
+
+    # Models
     LLM_MODEL: str = "claude-haiku-4-5"
-    EMBEDDING_MODEL_NAME: str = "BAAI/bge-small-en-v1.5"  # SentenceTransformer model for embeddings
+    VOYAGE_EMBED_MODEL: str = "voyage-3-lite"
     COHERE_RERANK_MODEL: str = "rerank-english-v3.0"
-    
-    # --- RAG Hyperparameters ---
+
+    # RAG hyperparameters
     CHUNK_SIZE: int = 1500
     CHUNK_OVERLAP: int = 200
-    RETRIEVAL_LIMIT: int = 50  # Fetch more for Cohere to look at
-    RERANK_LIMIT: int = 10    # Final count for the LLM context
+    RETRIEVAL_LIMIT: int = 50
+    RERANK_LIMIT: int = 10
 
-    # --- Ingestion ---
+    # Ingestion
     ALLOWED_EXTENSIONS: str = ".pdf,.txt,.html"
     MAX_UPLOAD_MB: int = 50
-    
-    # --- Application Settings ---
+
     ENVIRONMENT: str = "production"
     LOG_LEVEL: str = "INFO"
 
-    model_config = SettingsConfigDict(env_file=".env", case_sensitive=True)
+    model_config = SettingsConfigDict(env_file=".env", case_sensitive=True, extra="ignore")
+
 
 settings = Settings()
