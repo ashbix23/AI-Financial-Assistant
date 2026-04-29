@@ -1,4 +1,4 @@
-# Financial RAG System
+# AI Financial Assistant
 
 A full-stack AI-powered financial assistant built around a **Java 21 / Spring Boot** gateway and a **React + TypeScript** frontend. Upload financial documents (10-Ks, earnings reports, prospectuses) and get grounded answers powered by Claude with retrieval-augmented context — all served through a secure REST API.
 
@@ -120,7 +120,7 @@ Everything is driven by `.env` (see `.env.example`). Gateway-relevant keys:
 ## Project Layout
 
 ```
-Financial-Rag-System/
+AI-Financial-Assistant/
 ├── gateway/                Spring Boot 3.3 / Java 21 / Maven
 ├── frontend/               React 18 + Vite + TypeScript + Tailwind
 ├── app/                    RAG retrieval service (Voyage / Pinecone / Cohere / Claude)
